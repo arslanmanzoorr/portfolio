@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="flex min-h-screen flex-col items-center">
       <Header />
-      <main className="flex-1">
+      <main className="flex w-full flex-1 flex-col items-center">
         <Hero />
         <Services />
         <Portfolio />

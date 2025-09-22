@@ -4,8 +4,16 @@ import { ArrowRight } from 'lucide-react';
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden">
-      <div className="container text-center">
+    <section id="home" className="relative w-full overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute -top-1/4 left-0 -z-10 h-full w-full"
+      >
+        <div className="absolute inset-0 bg-gradient-to-r from-primary/10 via-transparent to-transparent"></div>
+        <div className="absolute -left-1/4 top-0 h-[500px] w-[500px] rounded-full bg-primary/20 blur-3xl"></div>
+        <div className="absolute -right-1/4 bottom-0 h-[500px] w-[500px] rounded-full bg-ring/20 blur-3xl"></div>
+      </div>
+      <div className="container py-16 md:py-24 lg:py-32 text-center">
         <div className="relative z-10">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             <span className="block">Arslan Manzoor</span>
@@ -32,10 +40,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-       <div 
-        aria-hidden="true" 
-        className="absolute -top-1/2 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl"
-       />
     </section>
   );
 }

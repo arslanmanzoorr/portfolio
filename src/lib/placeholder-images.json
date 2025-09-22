@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "portfolio-1",
+      "description": "Abstract visualization of an AI-powered customer support system.",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "AI customer support"
+    },
+    {
+      "id": "portfolio-2",
+      "description": "Digital representation of automated data processing workflows.",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "data workflow automation"
+    },
+    {
+      "id": "portfolio-3",
+      "description": "Futuristic interface for a lead generation bot.",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "AI lead generation"
+    },
+    {
+      "id": "portfolio-4",
+      "description": "Visual of a complex n8n automation network.",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "automation network"
+    },
+    {
+      "id": "testimonial-1",
+      "description": "Professional headshot of a female tech CEO.",
+      "imageUrl": "https://picsum.photos/seed/201/100/100",
+      "imageHint": "professional woman"
+    },
+    {
+      "id": "testimonial-2",
+      "description": "Professional headshot of a male marketing director.",
+      "imageUrl": "https://picsum.photos/seed/202/100/100",
+      "imageHint": "professional man"
+    },
+    {
+      "id": "testimonial-3",
+      "description": "Professional headshot of a non-binary startup founder.",
+      "imageUrl": "https://picsum.photos/seed/203/100/100",
+      "imageHint": "professional person"
+    }
+  ]
 }

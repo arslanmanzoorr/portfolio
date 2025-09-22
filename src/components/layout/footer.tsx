@@ -4,7 +4,7 @@ import { Logo } from '@/components/ui/logo';
 
 export function Footer() {
   return (
-    <footer className="border-t bg-card">
+    <footer className="w-full border-t bg-card">
       <div className="container py-8">
         <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
           <div className="flex items-center gap-2">

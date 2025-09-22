@@ -14,7 +14,7 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { testimonialsData } from '@/lib/data';
-import { Sparkles, Loader2, Copy } from 'lucide-radix';
+import { Sparkles, Loader2, Copy } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 const FormSchema = z.object({

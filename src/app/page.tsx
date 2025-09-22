@@ -9,9 +9,9 @@ import { Contact } from '@/components/sections/contact';
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col items-center">
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main className="flex w-full flex-1 flex-col items-center">
+      <main className="flex-1">
         <Hero />
         <Services />
         <Portfolio />

@@ -19,7 +19,7 @@ import { Loader2 } from 'lucide-react';
 const FormSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email address.' }),
-  service: z.string({ required_error: 'Please select a service.' }),
+  service: z.string({ required_error: 'Please select a service.' }).min(1, { message: 'Please select a service.' }),
   message: z.string().min(10, { message: 'Please provide a detailed message of at least 10 characters.' }),
 });
 
@@ -100,7 +100,7 @@ export function Contact() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>What service are you interested in?</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a service" />

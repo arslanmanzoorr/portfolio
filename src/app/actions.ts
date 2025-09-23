@@ -13,10 +13,10 @@ export async function handleContactForm(data: z.infer<typeof ContactFormSchema>)
   const validatedFields = ContactFormSchema.safeParse(data);
 
   if (!validatedFields.success) {
+    const firstErrorMessage = Object.values(validatedFields.error.flatten().fieldErrors)[0]?.[0]
     return {
       success: false,
-      message: 'Invalid form data.',
-      errors: validatedFields.error.flatten().fieldErrors,
+      message: firstErrorMessage ?? 'Invalid form data. Please check your entries.',
     };
   }
 

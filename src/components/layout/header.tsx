@@ -4,7 +4,13 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 import { Logo } from '@/components/ui/logo';
 import { navLinks } from '@/lib/data';
 
@@ -20,7 +26,10 @@ export function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
     if (href.startsWith('#')) {
       e.preventDefault();
       const targetId = href.substring(1);
@@ -63,30 +72,44 @@ export function Header() {
         <NavLinks className="hidden items-center gap-6 md:flex" />
         <div className="flex items-center gap-2">
           <Button asChild size="sm" className="hidden md:flex">
-            <Link href="#contact" onClick={(e) => handleLinkClick(e, '#contact')}>Contact Me</Link>
+            <Link href="#contact" onClick={(e) => handleLinkClick(e, '#contact')}>
+              Contact Me
+            </Link>
           </Button>
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden">
                 <Menu className="h-4 w-4" />
+                <span className="sr-only">Open menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <div className="p-4">
-                 <div className="flex items-center justify-between mb-8">
-                   <Link href="/" className="flex items-center gap-2">
-                    <Logo />
-                    <span className="font-bold">Arslan Manzoor</span>
-                   </Link>
-                   <SheetTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                      <X className="h-4 w-4" />
-                    </Button>
-                   </SheetTrigger>
-                 </div>
+              <SheetHeader className="mb-8 flex-row items-center justify-between">
+                <SheetTitle className="sr-only">Mobile Navigation</SheetTitle>
+                <Link
+                  href="/"
+                  className="flex items-center gap-2"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <Logo />
+                  <span className="font-bold">Arslan Manzoor</span>
+                </Link>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <X className="h-4 w-4" />
+                    <span className="sr-only">Close menu</span>
+                  </Button>
+                </SheetTrigger>
+              </SheetHeader>
+              <div className="p-4 pt-0">
                 <NavLinks className="flex flex-col items-start gap-6" />
                 <Button asChild size="sm" className="mt-8 w-full">
-                  <Link href="#contact" onClick={(e) => handleLinkClick(e, '#contact')}>Contact Me</Link>
+                  <Link
+                    href="#contact"
+                    onClick={(e) => handleLinkClick(e, '#contact')}
+                  >
+                    Contact Me
+                  </Link>
                 </Button>
               </div>
             </SheetContent>

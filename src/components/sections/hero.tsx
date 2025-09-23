@@ -41,7 +41,7 @@ export function Hero() {
       <div className="container mx-auto flex h-[calc(100vh-4rem)] min-h-[500px] items-center justify-center text-center">
         <div className="relative z-10">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            <span className="block">I Automate</span>
+            <span className="block">Automate</span>
             <span
               className={`block bg-gradient-to-r from-primary to-ring bg-clip-text text-transparent transition-opacity duration-500 ${
                 isFading ? 'opacity-0' : 'opacity-100'

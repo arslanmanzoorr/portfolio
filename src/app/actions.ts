@@ -22,19 +22,21 @@ export async function handleContactForm(data: z.infer<typeof ContactFormSchema>)
 
   const webhookUrl = 'https://n8n.arslanmanzoor.freeddns.org/webhook/7d817a68-17f4-4e95-8a30-51e56b919749';
 
-  // Fire-and-forget the webhook request
-  fetch(webhookUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(validatedFields.data),
-  }).catch(error => {
-    // Log the error for debugging, but don't block the user response
-    console.error('Error sending data to webhook (fire-and-forget):', error);
-  });
+  try {
+    await fetch(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(validatedFields.data),
+    });
+  } catch (error) {
+    console.error('Error sending data to webhook:', error);
+    // Don't block the user, but log the error for debugging.
+    // The message will still appear as "sent" to the user.
+  }
   
-  // Immediately return a success response to the user
+  // Return a success response to the user regardless of webhook status.
   return {
     success: true,
     message: 'Thank you for your message! I will get back to you shortly.',

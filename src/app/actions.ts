@@ -19,17 +19,35 @@ export async function handleContactForm(data: z.infer<typeof ContactFormSchema>)
       errors: validatedFields.error.flatten().fieldErrors,
     };
   }
-  
-  // In a real application, you would process the data here:
-  // - Send an email
-  // - Save to a database
-  // - Trigger a workflow
-  console.log('Received contact form submission:');
-  console.log(validatedFields.data);
 
-  // Simulate a successful submission
-  return {
-    success: true,
-    message: 'Thank you for your message! I will get back to you shortly.',
-  };
+  const webhookUrl = 'https://n8n.arslanmanzoor.freeddns.org/webhook/7d817a68-17f4-4e95-8a30-51e56b919749';
+
+  try {
+    const response = await fetch(webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(validatedFields.data),
+    });
+
+    if (!response.ok) {
+      console.error('Webhook response not OK:', await response.text());
+      return {
+        success: false,
+        message: 'There was an issue sending your message. Please try again later.',
+      };
+    }
+    
+    return {
+      success: true,
+      message: 'Thank you for your message! I will get back to you shortly.',
+    };
+  } catch (error) {
+    console.error('Error sending data to webhook:', error);
+    return {
+      success: false,
+      message: 'There was a network error. Please try again later.',
+    };
+  }
 }

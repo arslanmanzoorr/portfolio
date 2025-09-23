@@ -55,7 +55,7 @@ export function Header() {
           : 'border-b border-transparent'
       }`}
     >
-      <div className="container flex h-16 items-center justify-between">
+      <div className="container mx-auto flex h-16 items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
           <Logo />
           <span className="font-bold">Arslan Manzoor</span>

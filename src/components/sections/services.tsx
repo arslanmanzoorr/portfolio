@@ -4,7 +4,7 @@ import { services } from '@/lib/data';
 export function Services() {
   return (
     <section id="services" className="bg-card">
-      <div className="container">
+      <div className="container mx-auto">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What I Do</h2>
           <p className="mt-4 text-lg text-foreground/70">

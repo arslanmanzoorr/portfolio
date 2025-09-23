@@ -17,7 +17,7 @@ export function Portfolio() {
 
   return (
     <section id="portfolio">
-      <div className="container">
+      <div className="container mx-auto">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Featured Work</h2>
           <p className="mt-4 text-lg text-foreground/70">

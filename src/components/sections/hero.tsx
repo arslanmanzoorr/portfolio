@@ -13,7 +13,7 @@ export function Hero() {
         <div className="absolute left-1/4 top-[-20%] h-[400px] w-[400px] rounded-full bg-primary/20 blur-3xl animate-pulse opacity-50"></div>
         <div className="absolute right-1/4 bottom-[-20%] h-[400px] w-[400px] rounded-full bg-ring/20 blur-3xl animate-pulse opacity-50 delay-1000"></div>
       </div>
-      <div className="container py-16 md:py-24 lg:py-32 text-center">
+      <div className="container mx-auto py-16 md:py-24 lg:py-32 text-center">
         <div className="relative z-10">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             <span className="block">Arslan Manzoor</span>

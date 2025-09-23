@@ -5,7 +5,7 @@ import { Briefcase } from 'lucide-react';
 export function Experience() {
   return (
     <section id="experience" className="bg-card">
-      <div className="container">
+      <div className="container mx-auto">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">My Professional Journey</h2>
           <p className="mt-4 text-lg text-foreground/70">

@@ -62,7 +62,7 @@ export function Testimonials() {
 
   return (
     <section id="testimonials">
-      <div className="container">
+      <div className="container mx-auto">
         <div className="mb-12 text-center">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What My Clients Say</h2>
           <p className="mt-4 text-lg text-foreground/70">

@@ -3,9 +3,10 @@
 import { z } from 'zod';
 
 const ContactFormSchema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  message: z.string().min(10),
+  name: z.string().min(2, 'Name must be at least 2 characters.'),
+  email: z.string().email('Please enter a valid email address.'),
+  service: z.string().min(1, 'Please select a service.'),
+  message: z.string().min(10, 'Message must be at least 10 characters.'),
 });
 
 export async function handleContactForm(data: z.infer<typeof ContactFormSchema>) {
@@ -15,6 +16,7 @@ export async function handleContactForm(data: z.infer<typeof ContactFormSchema>)
     return {
       success: false,
       message: 'Invalid form data.',
+      errors: validatedFields.error.flatten().fieldErrors,
     };
   }
   
@@ -28,6 +30,6 @@ export async function handleContactForm(data: z.infer<typeof ContactFormSchema>)
   // Simulate a successful submission
   return {
     success: true,
-    message: 'Form submitted successfully.',
+    message: 'Thank you for your message! I will get back to you shortly.',
   };
 }
